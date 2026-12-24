@@ -125,14 +125,19 @@ Required slicing assessments focus on patterns used in practical engineering. Co
 
 ### Day 3 — Lists, Tuples, Dictionaries and Sets
 
-**Status** — Not started.
+**Status** — Completed. See the [Day 3 assessment record](#week-1-day-3--python-collections).
+
+### Day 4 — Conditionals and Control Flow
+
+**Status** — Completed. See the [Day 4 assessment and runtime verification](#week-1-day-4--conditionals-and-control-flow).
 
 ## 4. Current progress
 
-- Week 1 has 2 of 5 planned training days complete.
+- Week 1 has 4 of 5 planned training days complete.
 - Day 1 is complete at the foundational level.
 - Day 2 is complete across all required competency areas.
-- Day 3 is the next training session.
+- Days 3 and 4 are complete.
+- Day 5 is pending.
 
 ## 5. Handoff instructions
 
@@ -172,6 +177,46 @@ Exercise in Day-3/workload_inspector.py. Python 3.14.0 verified R1–R10, input 
 
 Review dictionary comprehension syntax, statement versus expression, tuple field selection, indentation, in-place return values, hashability and sum(). Generator expressions remain a future topic.
 
-### Day 4 chat handoff
+### Day 4 chat handoff (historical)
 
 Continue Week 1 Day 4 of my competency-driven Python 3.12+ DevOps training. Days 1–3 are complete. Follow the existing roadmap, otherwise start with control flow. Begin with a brief diagnostic on familiar concepts. Use the workload inspector for practical work. Teach one concept at a time, explain mutation, return values and exceptions, and wait for independent attempts. Group questions and specify whether they are sequential or independent. Prefer clear code, accept explicit loops and avoid C/C++ comparisons unless requested. End with one local Codex update prompt and a fresh Day 5 handoff.
+
+## Week 1, Day 4 — Conditionals and Control Flow
+
+**Status** — Completed.
+
+| Topic | Assessment result |
+|---|---|
+| Conditionals, Boolean evaluation, `for` and `while` loops, `break`, `continue`, and nested control flow | Accelerated based on existing competency |
+| `pass` | Reviewed without formal assessment |
+| `range()` | 6/6 correct |
+| `enumerate()` | Passed after reinforcement on the `start` parameter |
+| `zip()` | Passed after reinforcement on tuple order |
+| `zip(strict=True)` | Understood |
+| Dictionary construction using `zip()` | Passed |
+| Consolidated practical exercise | 6/6 functional requirements logically satisfied after corrections |
+
+**Areas for future reinforcement**
+
+- Nested tuple unpacking.
+- Distinguishing an enumeration counter from a collection index.
+- Combining `enumerate()` and `zip()`.
+- Comprehension syntax.
+- Avoiding unnecessary iterator-to-list conversion.
+- Day 3 reinforcement areas listed in the [Day 3 assessment record](#week-1-day-3--python-collections).
+
+Generator expressions have yet to be formally taught.
+
+### Day 4 runtime verification
+
+The `devops-platform-inspector` exercise is in [Day-4/workload_inspector.py](Day-4/workload_inspector.py). The run used `python3 Day-4/workload_inspector.py` on Python 3.14.0 with the supplied input. The process exited with code `0`, stderr was empty, and all seven stdout lines matched the expected output exactly.
+
+```text
+1. api: Healthy, CPU: Normal
+2. database: Unavailable, CPU: Normal
+3. frontend: Degraded, CPU: Warning
+4. cache: Healthy, CPU: Critical
+5. worker: Healthy, CPU: Normal
+Unhealthy workloads: ['database', 'frontend']
+Total replica shortage: 3
+```
